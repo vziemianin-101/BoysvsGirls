@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nashville Bach Party — Cowboys vs Cowgirls</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rye&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --boys: #4A90D9;
+    --boys-dark: #1e3a5f;
+    --boys-glow: #4A90D940;
+    --girls: #D4548A;
+    --girls-dark: #5a1e35;
+    --girls-glow: #D4548A40;
+    --bg: #1A1208;
+    --leather: #2C1A0E;
+    --leather2: #3D2410;
+    --leather3: #4E2E14;
+    --wood: #5C3317;
+    --border: #7A4A22;
+    --border-light: #9B6235;
+    --text: #F5E6C8;
+    --text-dim: #C4A882;
+    --muted: #8B6844;
+    --gold: #D4A017;
+    --gold-bright: #F0C040;
+    --neon: #FF6B35;
+    --neon-pink: #FF3D7F;
+    --cream: #F5E6C8;
+    --radius: 10px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(122,74,34,0.06) 40px, rgba(122,74,34,0.06) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(122,74,34,0.06) 40px, rgba(122,74,34,0.06) 41px);
+  }
+
+  /* ── WESTERN DECORATIVE ELEMENTS ── */
+  .rope-divider {
+    height: 3px;
+    background: repeating-linear-gradient(90deg, var(--border) 0px, var(--border) 8px, transparent 8px, transparent 12px);
+    margin: 0 16px 16px;
+    border-radius: 2px;
+    opacity: 0.6;
+  }
+  .star-accent { color: var(--gold); font-size: 14px; }
+
+  /* ── LOGIN SCREEN ── */
+  .login-screen {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 30px 20px; text-align: center;
+    background: radial-gradient(ellipse at top, #2C1A0E 0%, var(--bg) 70%);
+  }
+  .login-badge {
+    width: 80px; height: 80px; margin: 0 auto 16px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    filter: drop-shadow(0 0 12px #D4A01780);
+  }
+  .login-eyebrow {
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .login-title {
+    font-family: 'Rye', cursive;
+    font-size: clamp(32px, 8vw, 58px);
+    line-height: 1.1;
+    color: var(--cream);
+    text-shadow: 0 0 30px rgba(212,160,23,0.4), 2px 2px 0 rgba(0,0,0,0.5);
+    margin-bottom: 4px;
+  }
+  .login-vs {
+    font-family: 'Rye', cursive;
+    font-size: clamp(18px, 4vw, 28px);
+    background: linear-gradient(135deg, var(--boys) 0%, var(--girls) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 6px;
+  }
+  .login-sub { font-size: 12px; color: var(--muted); margin-bottom: 32px; line-height: 1.5; }
+  .login-cards { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 340px; }
+  .login-card {
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--leather), var(--leather2));
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 14px;
+    position: relative; overflow: hidden;
+  }
+  .login-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 60%);
+  }
+  .login-card:active { transform: scale(0.98); }
+  .login-card.boys-card { border-color: var(--boys); box-shadow: inset 0 0 30px rgba(74,144,217,0.08); }
+  .login-card.girls-card { border-color: var(--girls); box-shadow: inset 0 0 30px rgba(212,84,138,0.08); }
+  .login-card.host-card { border-color: var(--gold); box-shadow: inset 0 0 30px rgba(212,160,23,0.08); }
+  .login-card-icon { font-size: 36px; flex-shrink: 0; }
+  .login-card-text { text-align: left; }
+  .login-card-title { font-family: 'Rye', cursive; font-size: 18px; letter-spacing: 0.5px; line-height: 1.2; }
+  .login-card-title.boys { color: var(--boys); } .login-card-title.girls { color: var(--girls); } .login-card-title.host { color: var(--gold); }
+  .login-card-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .login-card-arrow { margin-left: auto; color: var(--border-light); font-size: 18px; flex-shrink: 0; }
+
+  /* ── PASSWORD MODAL ── */
+  .pw-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+  .pw-overlay.open { display: flex; }
+  .pw-box {
+    background: linear-gradient(160deg, var(--leather), var(--leather2));
+    border-radius: 16px;
+    border: 1px solid var(--border-light);
+    max-width: 320px; width: 100%; padding: 28px 24px; text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .pw-emoji { font-size: 40px; display: block; margin-bottom: 10px; }
+  .pw-title { font-family: 'Rye', cursive; font-size: 22px; color: var(--cream); margin-bottom: 6px; }
+  .pw-sub { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+  .pw-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 16px;
+    font-family: 'DM Sans', sans-serif; font-size: 16px;
+    color: var(--cream); outline: none; text-align: center; letter-spacing: 4px;
+    margin-bottom: 10px; transition: border-color 0.2s;
+  }
+  .pw-input:focus { border-color: var(--gold); }
+  .pw-input.error { border-color: #EF4444; animation: shake 0.3s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .pw-error { font-size: 12px; color: #EF4444; margin-bottom: 10px; min-height: 16px; }
+  .pw-btns { display: flex; gap: 8px; }
+  .pw-btn { flex: 1; padding: 12px; border-radius: 8px; border: none; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+  .pw-btn:active { transform: scale(0.97); }
+  .pw-btn.primary-boys { background: var(--boys); color: white; }
+  .pw-btn.primary-girls { background: var(--girls); color: white; }
+  .pw-btn.primary-host { background: var(--gold); color: var(--bg); }
+  .pw-btn.secondary { background: var(--leather3); color: var(--muted); border: 1px solid var(--border); }
+
+  /* ── MAIN APP ── */
+  .app-screen { display: none; }
+  .app-screen.active { display: block; }
+
+  .header {
+    text-align: center; padding: 24px 20px 12px; position: relative;
+    background: linear-gradient(180deg, var(--leather) 0%, transparent 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-eyebrow { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .header h1 { font-family: 'Rye', cursive; font-size: clamp(22px, 5vw, 38px); line-height: 1.1; }
+  .header h1.boys { color: var(--boys); text-shadow: 0 0 20px var(--boys-glow); }
+  .header h1.girls { color: var(--girls); text-shadow: 0 0 20px var(--girls-glow); }
+  .header h1.host { color: var(--gold); text-shadow: 0 0 20px rgba(212,160,23,0.4); }
+  .header-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .logout-btn {
+    position: absolute; top: 22px; right: 14px;
+    background: var(--leather3); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 10px; font-size: 11px; color: var(--muted);
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ── SCORE ── */
+  .score-section { padding: 14px 14px 10px; }
+  .score-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .score-card {
+    border-radius: var(--radius); padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 2px;
+    position: relative; overflow: hidden;
+  }
+  .score-card::after {
+    content: ''; position: absolute; top: -10px; right: -10px;
+    width: 50px; height: 50px; border-radius: 50%;
+    opacity: 0.08;
+  }
+  .score-card.boys {
+    background: linear-gradient(135deg, #0e2240, #122a4a);
+    border: 1px solid var(--boys);
+  }
+  .score-card.boys::after { background: var(--boys); width: 80px; height: 80px; }
+  .score-card.girls {
+    background: linear-gradient(135deg, #3a0e1e, #4a1228);
+    border: 1px solid var(--girls);
+  }
+  .score-card.girls::after { background: var(--girls); width: 80px; height: 80px; }
+  .score-card.hidden-card {
+    background: var(--leather); border: 1px solid var(--border);
+    align-items: center; justify-content: center;
+  }
+  .score-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
+  .score-label.boys { color: var(--boys); } .score-label.girls { color: var(--girls); }
+  .score-num { font-family: 'Rye', cursive; font-size: 34px; line-height: 1; }
+  .score-num.boys { color: var(--boys); } .score-num.girls { color: var(--girls); }
+  .score-sub { font-size: 10px; color: var(--muted); }
+  .vs-bar-wrap { background: var(--leather); border-radius: 100px; height: 6px; overflow: hidden; border: 1px solid var(--border); }
+  .vs-bar-inner { height: 100%; background: linear-gradient(90deg, var(--boys), var(--girls)); transition: width 0.6s cubic-bezier(.4,0,.2,1); }
+  .vs-label { display: flex; justify-content: space-between; margin-top: 5px; }
+  .vs-label span { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── TABS ── */
+  .tabs { display: flex; gap: 0; padding: 0 14px 12px; }
+  .tab-btn {
+    flex: 1; padding: 9px 4px;
+    border: 1px solid var(--border);
+    background: var(--leather);
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .tab-btn:first-child { border-radius: 8px 0 0 8px; }
+  .tab-btn:last-child { border-radius: 0 8px 8px 0; }
+  .tab-btn:not(:first-child) { border-left: none; }
+  .tab-btn.active { background: var(--leather3); color: var(--cream); border-color: var(--border-light); }
+
+  .view { display: none; padding: 0 14px 80px; }
+  .view.active { display: block; }
+  .section-label {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::before, .section-label::after { content: '✦'; font-size: 8px; }
+
+  /* ── TASK CARDS ── */
+  .task-card {
+    background: linear-gradient(135deg, var(--leather), var(--leather2));
+    border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px; margin-bottom: 10px;
+    position: relative; overflow: hidden;
+  }
+  .task-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--border-light), transparent);
+    opacity: 0.5;
+  }
+  .task-card.done {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, #2a1800, var(--leather));
+    box-shadow: 0 0 16px rgba(212,160,23,0.1);
+  }
+  .task-card.done::before { background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.6; }
+  .task-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .task-name { font-weight: 700; font-size: 14px; line-height: 1.3; flex: 1; color: var(--cream); }
+  .task-pts-wrap { text-align: right; flex-shrink: 0; }
+  .task-pts { font-family: 'Rye', cursive; font-size: 20px; color: var(--gold-bright); line-height: 1; }
+  .task-pts-label { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .task-desc { font-size: 12px; color: var(--text-dim); line-height: 1.6; margin-bottom: 12px; }
+  .photo-upload-area {
+    border: 2px dashed var(--border);
+    border-radius: 8px; padding: 16px; text-align: center;
+    cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden;
+    background: rgba(0,0,0,0.2);
+  }
+  .photo-upload-area:hover { border-color: var(--gold); background: rgba(212,160,23,0.05); }
+  .photo-upload-area input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .upload-placeholder { font-size: 12px; color: var(--muted); }
+  .upload-placeholder .icon { font-size: 24px; display: block; margin-bottom: 5px; }
+  .upload-placeholder strong { color: var(--text-dim); font-size: 13px; display: block; margin-bottom: 2px; }
+  .claimed-badge {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-size: 12px; font-weight: 700; padding: 10px 16px;
+    border-radius: 8px; width: 100%;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .claimed-badge.boys { background: linear-gradient(135deg, #0e2240, #122a4a); color: var(--boys); border: 1px solid var(--boys); }
+  .claimed-badge.girls { background: linear-gradient(135deg, #3a0e1e, #4a1228); color: var(--girls); border: 1px solid var(--girls); }
+
+  /* ── HOST GALLERY ── */
+  .locked-screen { text-align: center; padding: 40px 16px; }
+  .locked-screen .lock-icon { font-size: 60px; display: block; margin-bottom: 14px; filter: drop-shadow(0 0 20px rgba(212,160,23,0.5)); }
+  .locked-screen h2 { font-family: 'Rye', cursive; font-size: 26px; color: var(--gold); margin-bottom: 10px; }
+  .locked-screen p { font-size: 13px; color: var(--text-dim); line-height: 1.7; margin-bottom: 24px; max-width: 280px; margin-left: auto; margin-right: auto; }
+  .unlock-btn {
+    background: linear-gradient(135deg, var(--gold), #B8860B);
+    color: var(--bg); border: none;
+    border-radius: 10px; padding: 16px 32px;
+    font-family: 'Rye', cursive; font-size: 18px; letter-spacing: 1px;
+    cursor: pointer; transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(212,160,23,0.4);
+  }
+  .unlock-btn:active { transform: scale(0.97); }
+  .gallery-task-group { margin-bottom: 24px; }
+  .gallery-task-label {
+    font-size: 11px; font-weight: 700; color: var(--text-dim);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .gallery-item {
+    border-radius: 8px; overflow: hidden;
+    background: var(--leather); border: 2px solid var(--border);
+    transition: all 0.2s;
+  }
+  .gallery-item.has-winner { border-color: var(--gold-bright); box-shadow: 0 0 16px rgba(212,160,23,0.3); }
+  .gallery-item.boys-item { border-color: var(--boys); }
+  .gallery-item.girls-item { border-color: var(--girls); }
+  .gallery-item img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; cursor: pointer; }
+  .gallery-item-footer { padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 4px; background: rgba(0,0,0,0.3); }
+  .gallery-team-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .gallery-team-tag.boys { color: var(--boys); } .gallery-team-tag.girls { color: var(--girls); }
+  .vote-btn { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+  .vote-btn:active { transform: scale(0.95); }
+  .vote-btn.boys-vote { background: var(--boys); color: white; }
+  .vote-btn.girls-vote { background: var(--girls); color: white; }
+  .vote-count { font-size: 11px; color: var(--gold-bright); font-weight: 700; }
+  .gallery-placeholder { width: 100%; aspect-ratio: 1; background: var(--leather2); display: flex; align-items: center; justify-content: center; font-size: 28px; opacity: 0.4; }
+
+  /* ── RESULTS / LEADERBOARD ── */
+  .winner-banner {
+    border-radius: var(--radius); padding: 20px; text-align: center; margin-bottom: 16px;
+    position: relative; overflow: hidden;
+  }
+  .winner-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.015) 10px, rgba(255,255,255,0.015) 20px);
+  }
+  .winner-banner.boys { background: linear-gradient(135deg, #0a1a30, #0e2240); border: 1px solid var(--boys); box-shadow: 0 0 30px rgba(74,144,217,0.15); }
+  .winner-banner.girls { background: linear-gradient(135deg, #2a0a14, #3a0e1e); border: 1px solid var(--girls); box-shadow: 0 0 30px rgba(212,84,138,0.15); }
+  .winner-banner.tie { background: linear-gradient(135deg, #1a1008, #2C1A0E); border: 1px solid var(--gold); box-shadow: 0 0 30px rgba(212,160,23,0.15); }
+  .winner-emoji { font-size: 48px; display: block; margin-bottom: 8px; }
+  .winner-label { font-family: 'Rye', cursive; font-size: 28px; letter-spacing: 1px; }
+  .winner-label.boys { color: var(--boys); } .winner-label.girls { color: var(--girls); } .winner-label.tie { color: var(--gold); }
+  .winner-sub { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+  .lb-row {
+    background: linear-gradient(135deg, var(--leather), var(--leather2));
+    border-radius: 8px; padding: 11px 14px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px; border: 1px solid var(--border);
+  }
+  .lb-rank { font-family: 'Rye', cursive; font-size: 20px; color: var(--muted); width: 26px; text-align: center; flex-shrink: 0; }
+  .lb-rank.gold { color: var(--gold-bright); }
+  .lb-info { flex: 1; }
+  .lb-task-name { font-size: 13px; font-weight: 600; color: var(--cream); }
+  .lb-pts-label { font-size: 11px; color: var(--muted); }
+  .lb-votes { font-size: 11px; color: var(--gold); text-align: right; }
+  .scoring-card {
+    background: var(--leather); border-radius: var(--radius); padding: 14px;
+    border: 1px solid var(--border); margin-top: 10px;
+    font-size: 12px; color: var(--text-dim); line-height: 1.9;
+  }
+  .scoring-card strong { color: var(--cream); }
+
+  /* ── MODAL ── */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: linear-gradient(160deg, var(--leather), var(--leather2));
+    border-radius: 16px; border: 1px solid var(--border-light);
+    max-width: 360px; width: 100%; padding: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  }
+  .modal h3 { font-family: 'Rye', cursive; font-size: 20px; color: var(--cream); margin-bottom: 6px; }
+  .modal p { font-size: 13px; color: var(--text-dim); line-height: 1.5; margin-bottom: 14px; }
+  .modal-img { width: 100%; border-radius: 10px; margin-bottom: 14px; max-height: 260px; object-fit: cover; border: 1px solid var(--border); }
+  .modal-btns { display: flex; gap: 8px; }
+  .modal-btn { flex: 1; padding: 12px; border-radius: 8px; border: none; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+  .modal-btn:active { transform: scale(0.97); }
+  .modal-btn.primary { background: var(--gold); color: var(--bg); }
+  .modal-btn.primary-boys { background: var(--boys); color: white; }
+  .modal-btn.primary-girls { background: var(--girls); color: white; }
+  .modal-btn.secondary { background: var(--leather3); color: var(--muted); border: 1px solid var(--border); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--leather3); border: 1px solid var(--border-light);
+    border-radius: 100px; padding: 10px 20px;
+    font-size: 13px; font-weight: 600; color: var(--cream);
+    z-index: 300; white-space: nowrap;
+    transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+    pointer-events: none; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .confetti-dot { position: fixed; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; z-index: 400; animation: fall 1.5s ease-in forwards; }
+  @keyframes fall { 0%{opacity:1;transform:translateY(0) rotate(0deg)} 100%{opacity:0;transform:translateY(300px) rotate(720deg)} }
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen" class="login-screen">
+  <div class="login-badge">🤠</div>
+  <div class="login-eyebrow">✦ Nashville Bach Party ✦</div>
+  <div class="login-title">Cowboys<br>vs<br>Cowgirls</div>
+  <div class="login-sub">📸 No photo proof = no points<br>May the best posse win</div>
+  <div class="login-cards">
+    <div class="login-card boys-card" onclick="openPW('boys')">
+      <span class="login-card-icon">🤠</span>
+      <div class="login-card-text">
+        <div class="login-card-title boys">The Cowboys</div>
+        <div class="login-card-sub">Enter your secret to ride</div>
+      </div>
+      <span class="login-card-arrow">›</span>
+    </div>
+    <div class="login-card girls-card" onclick="openPW('girls')">
+      <span class="login-card-icon">🌸</span>
+      <div class="login-card-text">
+        <div class="login-card-title girls">The Cowgirls</div>
+        <div class="login-card-sub">Enter your secret to ride</div>
+      </div>
+      <span class="login-card-arrow">›</span>
+    </div>
+    <div class="login-card host-card" onclick="openPW('host')">
+      <span class="login-card-icon">⭐</span>
+      <div class="login-card-text">
+        <div class="login-card-title host">Sheriff / End of Night</div>
+        <div class="login-card-sub">Unlock gallery & crown the winner</div>
+      </div>
+      <span class="login-card-arrow">›</span>
+    </div>
+  </div>
+</div>
+
+<!-- PASSWORD MODAL -->
+<div class="pw-overlay" id="pw-overlay">
+  <div class="pw-box">
+    <span class="pw-emoji" id="pw-emoji"></span>
+    <div class="pw-title" id="pw-title"></div>
+    <div class="pw-sub" id="pw-sub">Enter your secret password</div>
+    <input class="pw-input" id="pw-input" type="password" placeholder="••••••" autocomplete="off" onkeydown="if(event.key==='Enter')checkPW()"/>
+    <div class="pw-error" id="pw-error"></div>
+    <div class="pw-btns">
+      <button class="pw-btn secondary" onclick="closePW()">Back</button>
+      <button class="pw-btn" id="pw-submit" onclick="checkPW()">Ride In →</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOYS APP -->
+<div id="app-boys" class="app-screen">
+  <div class="header">
+    <div class="header-eyebrow">✦ Nashville Bach Party ✦</div>
+    <h1 class="boys">🤠 The Cowboys</h1>
+    <div class="header-sub">Complete tasks · snap the proof · earn the glory</div>
+    <button class="logout-btn" onclick="logout()">← Back</button>
+  </div>
+  <div class="rope-divider"></div>
+  <div class="score-section">
+    <div class="score-cards">
+      <div class="score-card boys">
+        <div class="score-label boys">Your Points</div>
+        <div class="score-num boys" id="boys-score-boys">0</div>
+        <div class="score-sub" id="boys-tasks-boys">0 tasks branded</div>
+      </div>
+      <div class="score-card hidden-card">
+        <div style="font-size:26px">🔒</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:4px;text-align:center;line-height:1.4">Cowgirls score<br>hidden 'til dawn</div>
+      </div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('boys','tasks')">🎯 Tasks</button>
+    <button class="tab-btn" onclick="switchTab('boys','leaderboard')">📊 My Score</button>
+  </div>
+  <div class="view active" id="boys-view-tasks">
+    <div class="section-label">Tap to claim your bounty</div>
+    <div id="boys-tasks-list"></div>
+  </div>
+  <div class="view" id="boys-view-leaderboard"><div id="boys-leaderboard-content"></div></div>
+</div>
+
+<!-- GIRLS APP -->
+<div id="app-girls" class="app-screen">
+  <div class="header">
+    <div class="header-eyebrow">✦ Nashville Bach Party ✦</div>
+    <h1 class="girls">🌸 The Cowgirls</h1>
+    <div class="header-sub">Complete tasks · snap the proof · earn the glory</div>
+    <button class="logout-btn" onclick="logout()">← Back</button>
+  </div>
+  <div class="rope-divider"></div>
+  <div class="score-section">
+    <div class="score-cards">
+      <div class="score-card hidden-card">
+        <div style="font-size:26px">🔒</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:4px;text-align:center;line-height:1.4">Cowboys score<br>hidden 'til dawn</div>
+      </div>
+      <div class="score-card girls">
+        <div class="score-label girls">Your Points</div>
+        <div class="score-num girls" id="girls-score-girls">0</div>
+        <div class="score-sub" id="girls-tasks-girls">0 tasks branded</div>
+      </div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('girls','tasks')">🎯 Tasks</button>
+    <button class="tab-btn" onclick="switchTab('girls','leaderboard')">📊 My Score</button>
+  </div>
+  <div class="view active" id="girls-view-tasks">
+    <div class="section-label">Tap to claim your bounty</div>
+    <div id="girls-tasks-list"></div>
+  </div>
+  <div class="view" id="girls-view-leaderboard"><div id="girls-leaderboard-content"></div></div>
+</div>
+
+<!-- HOST APP -->
+<div id="app-host" class="app-screen">
+  <div class="header">
+    <div class="header-eyebrow">✦ Nashville Bach Party ✦</div>
+    <h1 class="host">⭐ Sheriff's View</h1>
+    <div class="header-sub">All scores · gallery reveal · crown the winner</div>
+    <button class="logout-btn" onclick="logout()">← Back</button>
+  </div>
+  <div class="rope-divider"></div>
+  <div class="score-section">
+    <div class="score-cards">
+      <div class="score-card boys">
+        <div class="score-label boys">🤠 Cowboys</div>
+        <div class="score-num boys" id="host-boys-score">0</div>
+        <div class="score-sub" id="host-boys-tasks">0 tasks done</div>
+      </div>
+      <div class="score-card girls">
+        <div class="score-label girls">🌸 Cowgirls</div>
+        <div class="score-num girls" id="host-girls-score">0</div>
+        <div class="score-sub" id="host-girls-tasks">0 tasks done</div>
+      </div>
+    </div>
+    <div class="vs-bar-wrap"><div class="vs-bar-inner" id="vs-bar" style="width:50%"></div></div>
+    <div class="vs-label"><span style="color:var(--boys)">🤠 Cowboys</span><span style="color:var(--girls)">Cowgirls 🌸</span></div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('host','gallery')">📸 Gallery</button>
+    <button class="tab-btn" onclick="switchTab('host','results')">🏆 Results</button>
+  </div>
+  <div class="view active" id="host-view-gallery"><div id="host-gallery-content"></div></div>
+  <div class="view" id="host-view-results"><div id="host-results-content"></div></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <h3 id="modal-title"></h3>
+    <p id="modal-desc"></p>
+    <img id="modal-img" class="modal-img" style="display:none" src="" alt="photo"/>
+    <div class="modal-btns" id="modal-btns"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PASSWORDS = { boys: 'Bello', girls: 'Bella', host: 'Nashville2024' };
+const TASKS = [
+  { id: 1,  name: "Unconventional Shot",       desc: "Have the bride/groom take a shot in a wildly unconventional way — off someone's body, from a boot, whatever you dare.", pts: 30, emoji: "🥃" },
+  { id: 3,  name: "Bartender BFF",             desc: "Get a bartender to pose for a photo with your group AND tell you their name.", pts: 20, emoji: "🍺" },
+  { id: 4,  name: "Someone Line Dancing",      desc: "Capture at least one group member fully committed to a line dance. The more chaotic the better.", pts: 20, emoji: "👢" },
+  { id: 5,  name: "Funny Neon Sign",           desc: "Find a neon sign that says something hilarious or absurd — someone from the group must be posing with it.", pts: 25, emoji: "💡" },
+  { id: 7,  name: "Save a Horse Ride a Cowboy", desc: "Whatever that means to you. Photo required.", pts: 50, emoji: "🐴" },
+  { id: 8,  name: "Spicy Shot",                desc: "Someone in the group takes a shot with something spicy. Their face must be fully in frame.", pts: 25, emoji: "🌶️" },
+  { id: 9,  name: "Custom Bartender Shot",     desc: "Ask a bartender to invent a completely custom shot for your group. Photo must include the shot, the bartender, AND someone from the group.", pts: 30, emoji: "🍹" },
+  { id: 10, name: "Shot with a Stranger",      desc: "Take a shot alongside a complete stranger. Both of you must be clinking glasses in the photo.", pts: 20, emoji: "🥂" },
+  { id: 11, name: "Mooing the Camera",         desc: "Capture someone fully committing to mooing directly into the camera. No smiling. Full moo energy only.", pts: 20, emoji: "🐮" },
+  { id: 12, name: "Most Nashville Thing",      desc: "Find the single most Nashville object, sign, or moment you encounter all night and photograph it. Group votes if it counts.", pts: 20, emoji: "🎸" },
+  { id: 13, name: "Stranger Waterfall",        desc: "Get someone NOT in your group to waterfall a drink directly into someone's mouth. The stranger pours, you catch it. Photo of the moment.", pts: 35, emoji: "💦" },
+  { id: 14, name: "Picture with a Cop",        desc: "Get a photo with a police officer.", pts: 40, emoji: "👮" },
+  { id: 15, name: "Group Photo on the Strip",  desc: "Full group photo of your team together somewhere on Broadway. Everyone in frame, no one missing.", pts: 15, emoji: "📸" },
+  { id: 16, name: "Yeehaw",                    desc: "Whatever that looks like to you tonight.", pts: 25, emoji: "🤠" },
+  { id: 17, name: "Make It Rain",              desc: "Interpretation is everything.", pts: 25, emoji: "🌧️" },
+  { id: 18, name: "Take Someone Home",         desc: "Could be a stray dog, a new friend, a souvenir, a cowboy hat.", pts: 25, emoji: "🏠" },
+];
+
+let state = { tasks: {}, galleryUnlocked: false };
+let currentTeam = null;
+let pendingClaim = null;
+let pwTarget = null;
+
+function getTS(id) {
+  if (!state.tasks[id]) state.tasks[id] = { boys: null, girls: null };
+  return state.tasks[id];
+}
+
+function openPW(target) {
+  pwTarget = target;
+  const cfg = {
+    boys:  { emoji: '🤠', title: 'The Cowboys',          btnClass: 'primary-boys' },
+    girls: { emoji: '🌸', title: 'The Cowgirls',         btnClass: 'primary-girls' },
+    host:  { emoji: '⭐', title: "Sheriff's Access",     btnClass: 'primary-host' },
+  }[target];
+  document.getElementById('pw-emoji').textContent = cfg.emoji;
+  document.getElementById('pw-title').textContent = cfg.title;
+  document.getElementById('pw-submit').className = 'pw-btn ' + cfg.btnClass;
+  document.getElementById('pw-input').value = '';
+  document.getElementById('pw-error').textContent = '';
+  document.getElementById('pw-overlay').classList.add('open');
+  setTimeout(() => document.getElementById('pw-input').focus(), 100);
+}
+function closePW() { document.getElementById('pw-overlay').classList.remove('open'); }
+function checkPW() {
+  const val = document.getElementById('pw-input').value.trim();
+  if (val.toLowerCase() === PASSWORDS[pwTarget].toLowerCase()) {
+    closePW(); enterApp(pwTarget);
+  } else {
+    document.getElementById('pw-error').textContent = 'Wrong password, pardner.';
+    const input = document.getElementById('pw-input');
+    input.classList.add('error');
+    setTimeout(() => input.classList.remove('error'), 400);
+  }
+}
+
+function enterApp(team) {
+  currentTeam = team;
+  document.getElementById('login-screen').style.display = 'none';
+  document.querySelectorAll('.app-screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('app-' + team).classList.add('active');
+  if (team === 'boys') { renderTeamTasks('boys'); updateTeamScore('boys'); }
+  if (team === 'girls') { renderTeamTasks('girls'); updateTeamScore('girls'); }
+  if (team === 'host') { renderHostGallery(); updateHostScores(); }
+}
+
+function logout() {
+  currentTeam = null;
+  document.querySelectorAll('.app-screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('login-screen').style.display = 'flex';
+}
+
+function switchTab(team, tab) {
+  document.querySelectorAll(`#app-${team} .view`).forEach(v => v.classList.remove('active'));
+  document.getElementById(team + '-view-' + tab).classList.add('active');
+  document.querySelectorAll(`#app-${team} .tab-btn`).forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  if (team === 'host' && tab === 'gallery') renderHostGallery();
+  if (team === 'host' && tab === 'results') renderHostResults();
+  if (team !== 'host' && tab === 'leaderboard') renderTeamLeaderboard(team);
+}
+
+function renderTeamTasks(team) {
+  const container = document.getElementById(team + '-tasks-list');
+  container.innerHTML = '';
+  TASKS.forEach(t => {
+    const ts = getTS(t.id);
+    const card = document.createElement('div');
+    card.className = 'task-card' + (ts[team] ? ' done' : '');
+    card.id = team + '-card-' + t.id;
+    card.innerHTML = `
+      <div class="task-header">
+        <div class="task-name">${t.emoji} ${t.name}</div>
+        <div class="task-pts-wrap"><div class="task-pts">${t.pts}</div><div class="task-pts-label">points</div></div>
+      </div>
+      <div class="task-desc">${t.desc}</div>
+      <div id="${team}-action-${t.id}"></div>`;
+    container.appendChild(card);
+    renderTeamAction(team, t);
+  });
+}
+
+function renderTeamAction(team, t) {
+  const ts = getTS(t.id);
+  const container = document.getElementById(team + '-action-' + t.id);
+  container.innerHTML = '';
+  if (ts[team]) {
+    const badge = document.createElement('div');
+    badge.className = 'claimed-badge ' + team;
+    badge.innerHTML = (team === 'boys' ? '🤠' : '🌸') + ' Photo submitted — bounty claimed ✓';
+    container.appendChild(badge);
+  } else {
+    const area = document.createElement('div');
+    area.className = 'photo-upload-area';
+    const input = document.createElement('input');
+    input.type = 'file'; input.accept = 'image/*'; input.capture = 'environment';
+    input.onchange = (e) => handlePhoto(e, t, team);
+    const ph = document.createElement('div');
+    ph.className = 'upload-placeholder';
+    ph.innerHTML = `<span class="icon">📷</span><strong>Tap to snap your proof</strong>Photo required to claim points`;
+    area.appendChild(input); area.appendChild(ph);
+    container.appendChild(area);
+  }
+}
+
+function handlePhoto(e, task, team) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    pendingClaim = { task, team, url: ev.target.result };
+    document.getElementById('modal-title').textContent = task.emoji + ' ' + task.name;
+    document.getElementById('modal-desc').textContent = 'Submit this photo to claim ' + task.pts + ' points for the ' + (team === 'boys' ? '🤠 Cowboys' : '🌸 Cowgirls') + '?';
+    const img = document.getElementById('modal-img'); img.src = ev.target.result; img.style.display = 'block';
+    document.getElementById('modal-btns').innerHTML = `<button class="modal-btn secondary" onclick="closeModalNow()">Retake</button><button class="modal-btn primary" onclick="confirmClaim()">Claim It ✓</button>`;
+    document.getElementById('modal').classList.add('open');
+  };
+  reader.readAsDataURL(file);
+}
+
+function confirmClaim() {
+  if (!pendingClaim) return;
+  const { task, team, url } = pendingClaim;
+  getTS(task.id)[team] = { photoUrl: url, votes: 0 };
+  pendingClaim = null;
+  closeModalNow();
+  updateTeamScore(team);
+  renderTeamTasks(team);
+  if (currentTeam === 'host') { updateHostScores(); renderHostGallery(); }
+  showToast((team === 'boys' ? '🤠' : '🌸') + ' "' + task.name + '" — ' + task.pts + ' pts claimed!');
+  spawnConfetti(team === 'boys' ? '#4A90D9' : '#D4548A');
+}
+
+function updateTeamScore(team) {
+  let score = 0, done = 0;
+  TASKS.forEach(t => { const ts = state.tasks[t.id]; if (ts?.[team]) { score += t.pts + (ts[team].votes||0)*5; done++; } });
+  if (team === 'boys') {
+    document.getElementById('boys-score-boys').textContent = score;
+    document.getElementById('boys-tasks-boys').textContent = done + ' task' + (done!==1?'s':'') + ' branded';
+  } else {
+    document.getElementById('girls-score-girls').textContent = score;
+    document.getElementById('girls-tasks-girls').textContent = done + ' task' + (done!==1?'s':'') + ' branded';
+  }
+}
+
+function renderTeamLeaderboard(team) {
+  const container = document.getElementById(team + '-leaderboard-content');
+  let score = 0, done = 0;
+  const rows = TASKS.filter(t => state.tasks[t.id]?.[team]).map(t => {
+    const pts = t.pts + (state.tasks[t.id][team].votes||0)*5;
+    score += pts; done++;
+    return { t, pts };
+  }).sort((a,b) => b.pts - a.pts);
+  container.innerHTML = `
+    <div class="winner-banner ${team}" style="margin-bottom:14px">
+      <span class="winner-emoji">${team==='boys'?'🤠':'🌸'}</span>
+      <div class="winner-label ${team}">${score} Points</div>
+      <div class="winner-sub">${done} of ${TASKS.length} tasks completed</div>
+    </div>
+    <div class="section-label">Completed tasks</div>
+    ${rows.length===0 ? '<p style="color:var(--muted);font-size:13px;text-align:center;padding:30px 0">No tasks done yet — get out there, pardner!</p>' :
+    rows.map((r,i)=>`<div class="lb-row"><div class="lb-rank ${i===0?'gold':''}">${i+1}</div><div class="lb-info"><div class="lb-task-name">${r.t.emoji} ${r.t.name}</div></div><div style="font-family:'Rye',cursive;font-size:22px;color:var(--gold-bright)">${r.pts}</div></div>`).join('')}
+    <div class="scoring-card"><strong>How scoring works</strong><br>✅ Complete a task = full point value<br>⭐ Gallery votes at end of night = +5 pts each<br>📸 No photo = no points, no exceptions</div>`;
+}
+
+function updateHostScores() {
+  let bs = 0, bd = 0, gs = 0, gd = 0;
+  TASKS.forEach(t => {
+    const ts = state.tasks[t.id];
+    if (ts?.boys) { bs += t.pts + (ts.boys.votes||0)*5; bd++; }
+    if (ts?.girls) { gs += t.pts + (ts.girls.votes||0)*5; gd++; }
+  });
+  document.getElementById('host-boys-score').textContent = bs;
+  document.getElementById('host-girls-score').textContent = gs;
+  document.getElementById('host-boys-tasks').textContent = bd + ' tasks done';
+  document.getElementById('host-girls-tasks').textContent = gd + ' tasks done';
+  const total = bs + gs;
+  document.getElementById('vs-bar').style.width = (total===0?50:Math.round((bs/total)*100)) + '%';
+}
+
+function renderHostGallery() {
+  const container = document.getElementById('host-gallery-content');
+  const hasPhotos = TASKS.some(t => { const ts = state.tasks[t.id]; return ts && (ts.boys || ts.girls); });
+  if (!state.galleryUnlocked) {
+    container.innerHTML = `
+      <div class="locked-screen">
+        <span class="lock-icon">🔐</span>
+        <h2>Gallery Sealed</h2>
+        <p>Both posses are out there earning their spurs in secret. Gather everyone 'round and hit the button when it's time for the big reveal.</p>
+        ${hasPhotos ? `<button class="unlock-btn" onclick="unlockGallery()">🎉 Open the Saloon Doors</button>` : `<p style="color:var(--gold);font-size:13px;margin-top:8px">Waiting on the posses to ride in...</p>`}
+      </div>`;
+    return;
+  }
+  const photos = TASKS.filter(t => { const ts = state.tasks[t.id]; return ts && (ts.boys || ts.girls); });
+  if (!photos.length) {
+    container.innerHTML = '<div style="text-align:center;padding:60px 20px;color:var(--muted)"><div style="font-size:48px;margin-bottom:12px">📷</div>No photos submitted yet.</div>';
+    return;
+  }
+  container.innerHTML = '';
+  photos.forEach(t => {
+    const ts = state.tasks[t.id];
+    const group = document.createElement('div');
+    group.className = 'gallery-task-group';
+    group.innerHTML = `<div class="gallery-task-label">${t.emoji} ${t.name} <span style="color:var(--gold-bright)">${t.pts}pts</span></div>`;
+    const grid = document.createElement('div');
+    grid.className = 'gallery-grid';
+    ['boys','girls'].forEach(team => {
+      const item = document.createElement('div');
+      const entry = ts[team];
+      const maxVotes = Math.max(ts.boys?.votes||0, ts.girls?.votes||0);
+      const isWinner = entry && entry.votes > 0 && entry.votes === maxVotes;
+      item.className = 'gallery-item ' + (isWinner ? 'has-winner' : team+'-item');
+      if (entry) {
+        item.innerHTML = `<img src="${entry.photoUrl}" onclick="viewHostPhoto(${t.id},'${team}')"/><div class="gallery-item-footer"><span class="gallery-team-tag ${team}">${team==='boys'?'🤠':'🌸'} ${team}</span><span class="vote-count">${entry.votes>0?'⭐'+entry.votes:''}</span><button class="vote-btn ${team}-vote" onclick="castVote(${t.id},'${team}')">Vote ↑</button></div>`;
+      } else {
+        item.innerHTML = `<div class="gallery-placeholder">🔒</div><div class="gallery-item-footer"><span class="gallery-team-tag ${team}" style="opacity:0.3">${team==='boys'?'🤠':'🌸'} ${team}</span><span style="font-size:11px;color:var(--muted)">No photo</span></div>`;
+      }
+      grid.appendChild(item);
+    });
+    group.appendChild(grid);
+    container.appendChild(group);
+  });
+}
+
+function unlockGallery() {
+  state.galleryUnlocked = true;
+  renderHostGallery();
+  showToast('🎉 The saloon doors are open! Time to vote!');
+  spawnConfetti('#D4A017');
+  setTimeout(() => spawnConfetti('#4A90D9'), 300);
+  setTimeout(() => spawnConfetti('#D4548A'), 600);
+}
+
+function viewHostPhoto(taskId, team) {
+  const ts = state.tasks[taskId]; if (!ts?.[team]) return;
+  const t = TASKS.find(x => x.id === taskId);
+  document.getElementById('modal-title').textContent = t.emoji + ' ' + t.name;
+  document.getElementById('modal-desc').textContent = (team==='boys'?'🤠 Cowboys':'🌸 Cowgirls') + ' — ' + (ts[team].votes||0) + ' vote(s)';
+  const img = document.getElementById('modal-img'); img.src = ts[team].photoUrl; img.style.display = 'block';
+  document.getElementById('modal-btns').innerHTML = `<button class="modal-btn secondary" onclick="closeModalNow()">Close</button><button class="modal-btn ${team==='boys'?'primary-boys':'primary-girls'}" onclick="castVote(${taskId},'${team}');closeModalNow()">Vote for this ⭐</button>`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function castVote(taskId, team) {
+  const ts = getTS(taskId); if (!ts[team]) return;
+  ts[team].votes = (ts[team].votes||0) + 1;
+  updateHostScores(); renderHostGallery();
+  showToast((team==='boys'?'🤠 Cowboys':'🌸 Cowgirls') + ' got a vote! (+5 pts)');
+}
+
+function renderHostResults() {
+  const container = document.getElementById('host-results-content');
+  let bs = 0, bd = 0, gs = 0, gd = 0;
+  TASKS.forEach(t => {
+    const ts = state.tasks[t.id];
+    if (ts?.boys) { bs += t.pts + (ts.boys.votes||0)*5; bd++; }
+    if (ts?.girls) { gs += t.pts + (ts.girls.votes||0)*5; gd++; }
+  });
+  let winnerHtml;
+  if (bs===0&&gs===0) winnerHtml = `<div class="winner-banner tie"><span class="winner-emoji">🤠</span><div class="winner-label tie">Trail Not Yet Ridden</div><div class="winner-sub">No tasks completed yet, pardner</div></div>`;
+  else if (bs>gs) winnerHtml = `<div class="winner-banner boys"><span class="winner-emoji">🤠🏆</span><div class="winner-label boys">Cowboys Win!</div><div class="winner-sub">${bs} pts vs ${gs} pts</div></div>`;
+  else if (gs>bs) winnerHtml = `<div class="winner-banner girls"><span class="winner-emoji">🌸🏆</span><div class="winner-label girls">Cowgirls Win!</div><div class="winner-sub">${gs} pts vs ${bs} pts</div></div>`;
+  else winnerHtml = `<div class="winner-banner tie"><span class="winner-emoji">🔥</span><div class="winner-label tie">Dead Tie!</div><div class="winner-sub">${bs} pts each — a true standoff</div></div>`;
+
+  const rows = TASKS.filter(t => state.tasks[t.id]).map(t => {
+    const ts = state.tasks[t.id];
+    return { t, bT: ts?.boys?t.pts+(ts.boys.votes||0)*5:0, gT: ts?.girls?t.pts+(ts.girls.votes||0)*5:0, v:(ts?.boys?.votes||0)+(ts?.girls?.votes||0) };
+  }).sort((a,b)=>(b.bT+b.gT)-(a.bT+a.gT));
+
+  container.innerHTML = winnerHtml +
+    `<div class="section-label" style="margin-bottom:12px">Task Breakdown</div>` +
+    (rows.length===0?'<p style="color:var(--muted);font-size:13px;text-align:center;padding:20px">No tasks completed yet</p>':
+    rows.map((r,i)=>`<div class="lb-row"><div class="lb-rank ${i===0?'gold':''}">${i+1}</div><div class="lb-info"><div class="lb-task-name">${r.t.emoji} ${r.t.name}</div><div class="lb-pts-label">${r.bT?`<span style="color:var(--boys)">🤠 ${r.bT}pts</span>`:''}${r.bT&&r.gT?' · ':''}${r.gT?`<span style="color:var(--girls)">🌸 ${r.gT}pts</span>`:''}</div></div><div class="lb-votes">${r.v>0?'⭐ '+r.v:''}</div></div>`).join('')) +
+    `<div class="scoring-card"><strong>How scoring works</strong><br>✅ Task completed = full pts<br>⭐ Gallery vote = +5 bonus pts<br>📸 No photo = no points, no exceptions</div>`;
+}
+
+function closeModal(e) { if (e.target.id==='modal') closeModalNow(); }
+function closeModalNow() { document.getElementById('modal').classList.remove('open'); pendingClaim = null; }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+function spawnConfetti(color) {
+  for (let i=0;i<22;i++) {
+    const d = document.createElement('div');
+    d.className = 'confetti-dot';
+    d.style.cssText = `background:${color};left:${15+Math.random()*70}vw;top:-10px;animation-delay:${Math.random()*0.6}s`;
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(), 2200);
+  }
+}
+</script>
+</body>
+</html>
